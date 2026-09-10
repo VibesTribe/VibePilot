@@ -1,20 +1,6 @@
 {
-  "timestamp": "2026-08-23T10:30:56.793455+00:00",
-  "providers": {
-    "google": {
-      "status": "ok",
-      "models": 46
-    },
-    "groq": {
-      "status": "ok",
-      "models": 13
-    },
-    "openrouter": {
-      "status": "ok",
-      "models": 422,
-      "free": 22
-    }
-  },
+  "timestamp": "2026-09-10T00:21:32.450887+00:00",
+  "providers": {},
   "health_checks": {
     "gemini-2.5-flash-lite": {
       "alive": null,
@@ -32,50 +18,27 @@
       "provider": "gemini"
     },
     "openrouter/free": {
-      "alive": true,
-      "status": "ok",
+      "alive": false,
+      "status": "<urlopen error [Errno -2] Name or service not known>",
       "provider": "openrouter"
     },
     "openai/gpt-oss-120b": {
-      "alive": true,
-      "status": "ok",
+      "alive": false,
+      "status": "<urlopen error [Errno -2] Name or service not known>",
       "provider": "nvidia"
     },
     "google/gemma-4-26b-a4b-it:free": {
-      "alive": true,
-      "status": "rate_limited_but_alive",
+      "alive": false,
+      "status": "<urlopen error [Errno -2] Name or service not known>",
       "provider": "openrouter"
     }
   },
-  "changes": [
-    {
-      "action": "new_free_models",
-      "count": 27,
-      "models": [
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-preview-tts",
-        "gemini-2.5-pro-preview-tts",
-        "gemini-2.5-flash-image",
-        "gemini-3.1-flash-lite-preview",
-        "gemini-3-pro-image-preview",
-        "gemini-3-pro-image",
-        "gemini-3.1-flash-image-preview",
-        "gemini-3.1-flash-image",
-        "gemini-3.1-flash-lite-image",
-        "gemini-3.1-flash-tts-preview",
-        "veo-3.1-generate-preview",
-        "veo-3.1-fast-generate-preview",
-        "veo-3.1-lite-generate-preview",
-        "gemini-2.5-flash-native-audio-latest",
-        "gemini-2.5-flash-native-audio-preview-09-2025",
-        "gemini-2.5-flash-native-audio-preview-12-2025",
-        "gemini-3.1-flash-live-preview",
-        "gemini-robotics-er-2-streaming-preview",
-        "gemini-3.5-live-translate-preview"
-      ]
-    }
+  "changes": [],
+  "warnings": [
+    "Gemini: curl exit 6: ",
+    "Groq: curl exit 6: ",
+    "OpenRouter: curl exit 6: "
   ],
-  "warnings": [],
   "cooldown_state": {
     "aizolo-mix": {
       "status": "active",
