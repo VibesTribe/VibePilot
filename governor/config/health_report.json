@@ -1,44 +1,50 @@
 {
-  "timestamp": "2026-09-10T00:21:32.450887+00:00",
-  "providers": {},
-  "health_checks": {
-    "gemini-2.5-flash-lite": {
-      "alive": null,
-      "status": "skip",
-      "provider": "gemini"
+  "timestamp": "2026-12-02T00:20:18.528303+00:00",
+  "providers": {
+    "google": {
+      "status": "ok",
+      "models": 49
     },
-    "gemini-3-flash-preview": {
-      "alive": null,
-      "status": "skip",
-      "provider": "gemini"
+    "groq": {
+      "status": "ok",
+      "models": 11
     },
-    "gemini-flash-latest": {
-      "alive": null,
-      "status": "skip",
-      "provider": "gemini"
-    },
-    "openrouter/free": {
-      "alive": false,
-      "status": "<urlopen error [Errno -2] Name or service not known>",
-      "provider": "openrouter"
-    },
-    "openai/gpt-oss-120b": {
-      "alive": false,
-      "status": "<urlopen error [Errno -2] Name or service not known>",
-      "provider": "nvidia"
-    },
-    "google/gemma-4-26b-a4b-it:free": {
-      "alive": false,
-      "status": "<urlopen error [Errno -2] Name or service not known>",
-      "provider": "openrouter"
+    "openrouter": {
+      "status": "ok",
+      "models": 433,
+      "free": 13
     }
   },
-  "changes": [],
-  "warnings": [
-    "Gemini: curl exit 6: ",
-    "Groq: curl exit 6: ",
-    "OpenRouter: curl exit 6: "
+  "health_checks": {},
+  "changes": [
+    {
+      "action": "new_free_models",
+      "count": 69,
+      "models": [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-preview-tts",
+        "gemini-2.5-pro-preview-tts",
+        "gemma-4-26b-a4b-it",
+        "gemma-4-31b-it",
+        "gemini-flash-latest",
+        "gemini-flash-lite-latest",
+        "gemini-pro-latest",
+        "gemini-2.5-pro",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash-image",
+        "gemini-3-flash-preview",
+        "gemini-3.1-pro-preview",
+        "gemini-3.1-pro-preview-customtools",
+        "gemini-3.1-flash-lite-preview",
+        "gemini-3.1-flash-lite",
+        "gemini-3-pro-image-preview",
+        "gemini-3-pro-image",
+        "nano-banana-pro-preview",
+        "gemini-3.1-flash-image-preview"
+      ]
+    }
   ],
+  "warnings": [],
   "cooldown_state": {
     "aizolo-mix": {
       "status": "active",
