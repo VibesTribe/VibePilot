@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02T00:20:18.528303+00:00",
+  "timestamp": "2026-12-02T11:30:19.139041+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -15,32 +15,62 @@
       "free": 13
     }
   },
-  "health_checks": {},
+  "health_checks": {
+    "gemini-2.5-flash-lite": {
+      "alive": null,
+      "status": "skip",
+      "provider": "gemini"
+    },
+    "gemini-3-flash-preview": {
+      "alive": null,
+      "status": "skip",
+      "provider": "gemini"
+    },
+    "gemini-flash-latest": {
+      "alive": null,
+      "status": "skip",
+      "provider": "gemini"
+    },
+    "openrouter/free": {
+      "alive": true,
+      "status": "rate_limited_but_alive",
+      "provider": "openrouter"
+    },
+    "openai/gpt-oss-120b": {
+      "alive": true,
+      "status": "ok",
+      "provider": "groq"
+    },
+    "google/gemma-4-26b-a4b-it:free": {
+      "alive": true,
+      "status": "rate_limited_but_alive",
+      "provider": "openrouter"
+    }
+  },
   "changes": [
     {
       "action": "new_free_models",
-      "count": 69,
+      "count": 19,
       "models": [
-        "gemini-2.5-flash",
         "gemini-2.5-flash-preview-tts",
         "gemini-2.5-pro-preview-tts",
-        "gemma-4-26b-a4b-it",
-        "gemma-4-31b-it",
-        "gemini-flash-latest",
-        "gemini-flash-lite-latest",
-        "gemini-pro-latest",
-        "gemini-2.5-pro",
-        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash",
         "gemini-2.5-flash-image",
-        "gemini-3-flash-preview",
-        "gemini-3.1-pro-preview",
-        "gemini-3.1-pro-preview-customtools",
         "gemini-3.1-flash-lite-preview",
-        "gemini-3.1-flash-lite",
         "gemini-3-pro-image-preview",
         "gemini-3-pro-image",
-        "nano-banana-pro-preview",
-        "gemini-3.1-flash-image-preview"
+        "gemini-3.1-flash-image-preview",
+        "gemini-3.1-flash-image",
+        "gemini-3.1-flash-lite-image",
+        "gemini-3.1-flash-tts-preview",
+        "gemini-3.8-flash-tts",
+        "gemini-3.8-flash-lite-tts",
+        "whisper-large-v3-turbo",
+        "whisper-large-v3",
+        "meta-llama/llama-prompt-guard-2-86m",
+        "allam-2-7b",
+        "meta-llama/llama-prompt-guard-2-22m",
+        "scaledown/toolcall:free"
       ]
     }
   ],
