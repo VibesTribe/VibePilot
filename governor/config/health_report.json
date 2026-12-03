@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02T11:30:19.139041+00:00",
+  "timestamp": "2026-12-03T11:30:19.118104+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -11,8 +11,8 @@
     },
     "openrouter": {
       "status": "ok",
-      "models": 433,
-      "free": 13
+      "models": 436,
+      "free": 15
     }
   },
   "health_checks": {
@@ -33,7 +33,7 @@
     },
     "openrouter/free": {
       "alive": true,
-      "status": "rate_limited_but_alive",
+      "status": "ok",
       "provider": "openrouter"
     },
     "openai/gpt-oss-120b": {
@@ -65,12 +65,12 @@
         "gemini-3.1-flash-tts-preview",
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
+        "allam-2-7b",
         "whisper-large-v3-turbo",
+        "meta-llama/llama-prompt-guard-2-22m",
         "whisper-large-v3",
         "meta-llama/llama-prompt-guard-2-86m",
-        "allam-2-7b",
-        "meta-llama/llama-prompt-guard-2-22m",
-        "scaledown/toolcall:free"
+        "particle-ai/particle-1:free"
       ]
     }
   ],
