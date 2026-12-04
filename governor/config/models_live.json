@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-04T01:00:24.081795+00:00",
+  "updated": "2026-12-04T13:00:24.682250+00:00",
   "total": 88,
   "models": [
     {
@@ -85,8 +85,8 @@
       ]
     },
     {
-      "id": "nvidia/nemotron-3.5-super-vl:free",
-      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
       "context_length": 1000000,
       "capabilities": [
         "text"
@@ -117,8 +117,8 @@
       ]
     },
     {
-      "id": "scaledown/toolcall:free",
-      "name": "ScaleDown: Toolcall (free)",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
       "context_length": 1000000,
       "capabilities": [
         "text"
@@ -182,11 +182,12 @@
       ]
     },
     {
-      "id": "~recursive/flint-latest:free",
-      "name": "Recursive: Flint Latest (free)",
+      "id": "google/gemma-4-26b-a4b-it:free",
+      "name": "Google: Gemma 4 26B A4B  (free)",
       "context_length": 262144,
       "capabilities": [
-        "text"
+        "text",
+        "vision"
       ],
       "rate_limits": {
         "rpd": 200,
@@ -198,12 +199,11 @@
       ]
     },
     {
-      "id": "google/gemma-4-26b-a4b-it:free",
-      "name": "Google: Gemma 4 26B A4B  (free)",
+      "id": "~recursive/flint-latest:free",
+      "name": "Recursive: Flint Latest (free)",
       "context_length": 262144,
       "capabilities": [
-        "text",
-        "vision"
+        "text"
       ],
       "rate_limits": {
         "rpd": 200,
@@ -787,6 +787,22 @@
       ]
     },
     {
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "name": "nvidia/nemotron-3.5-bolt-e4b",
+      "context_length": 128000,
+      "capabilities": [
+        "text"
+      ],
+      "rate_limits": {
+        "rpd": 1000,
+        "rpm": 10
+      },
+      "provider": "nvidia",
+      "connector_ids": [
+        "nvidia"
+      ]
+    },
+    {
       "id": "fastino/gliner2-pii",
       "name": "fastino/gliner2-pii",
       "context_length": 128000,
@@ -808,22 +824,6 @@
       "context_length": 128000,
       "capabilities": [
         "instruction",
-        "text"
-      ],
-      "rate_limits": {
-        "rpd": 1000,
-        "rpm": 10
-      },
-      "provider": "nvidia",
-      "connector_ids": [
-        "nvidia"
-      ]
-    },
-    {
-      "id": "nvidia/nemotron-3.5-bolt-e4b",
-      "name": "nvidia/nemotron-3.5-bolt-e4b",
-      "context_length": 128000,
-      "capabilities": [
         "text"
       ],
       "rate_limits": {
@@ -894,9 +894,9 @@
       "context_length": 1048576,
       "capabilities": [
         "instruction",
+        "text",
         "vision",
-        "reasoning",
-        "text"
+        "reasoning"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -934,8 +934,8 @@
       "name": "Lyria 3.5",
       "context_length": 1048576,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -953,8 +953,8 @@
       "name": "Antigravity Agent Preview",
       "context_length": 1048576,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -992,9 +992,9 @@
       "name": "Lyria 3 Pro Preview",
       "context_length": 1048576,
       "capabilities": [
-        "text",
+        "reasoning",
         "vision",
-        "reasoning"
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1073,9 +1073,9 @@
       "context_length": 1048576,
       "capabilities": [
         "instruction",
+        "text",
         "vision",
-        "reasoning",
-        "text"
+        "reasoning"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1113,8 +1113,8 @@
       "name": "Deep Research Preview (Apr-21-2026)",
       "context_length": 1048576,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1213,10 +1213,10 @@
       "context_length": 1048576,
       "capabilities": [
         "reasoning",
-        "text",
         "vision",
-        "code",
-        "instruction"
+        "text",
+        "instruction",
+        "code"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1235,10 +1235,10 @@
       "context_length": 1048576,
       "capabilities": [
         "reasoning",
-        "text",
         "vision",
-        "code",
-        "instruction"
+        "text",
+        "instruction",
+        "code"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1276,8 +1276,8 @@
       "name": "Lyria 3 Clip Preview",
       "context_length": 1048576,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1295,8 +1295,8 @@
       "name": "Antigravity Agent Preview",
       "context_length": 1048576,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1314,8 +1314,8 @@
       "name": "Antigravity Agent Preview Latest",
       "context_length": 1048576,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1333,8 +1333,8 @@
       "name": "Deep Research Max Preview (Apr-21-2026)",
       "context_length": 1048576,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1353,10 +1353,10 @@
       "context_length": 1048576,
       "capabilities": [
         "reasoning",
-        "text",
         "vision",
-        "code",
-        "instruction"
+        "text",
+        "instruction",
+        "code"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1394,8 +1394,8 @@
       "name": "Gemma 4 26B A4B IT",
       "context_length": 262144,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1413,8 +1413,8 @@
       "name": "Gemma 4 31B IT",
       "context_length": 262144,
       "capabilities": [
-        "text",
-        "vision"
+        "vision",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1492,9 +1492,9 @@
       "name": "Nano Banana Pro",
       "context_length": 131072,
       "capabilities": [
-        "text",
+        "reasoning",
         "vision",
-        "reasoning"
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1553,8 +1553,8 @@
       "capabilities": [
         "instruction",
         "vision",
-        "text",
-        "stt"
+        "stt",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
