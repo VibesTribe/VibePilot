@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-04T11:30:19.187707+00:00",
+  "timestamp": "2026-12-05T15:49:07.132068+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -12,7 +12,7 @@
     "openrouter": {
       "status": "ok",
       "models": 436,
-      "free": 15
+      "free": 16
     }
   },
   "health_checks": {
@@ -50,7 +50,7 @@
   "changes": [
     {
       "action": "new_free_models",
-      "count": 18,
+      "count": 19,
       "models": [
         "gemini-2.5-flash-preview-tts",
         "gemini-2.5-pro-preview-tts",
@@ -66,10 +66,11 @@
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
         "whisper-large-v3",
-        "meta-llama/llama-prompt-guard-2-86m",
+        "meta-llama/llama-prompt-guard-2-22m",
         "whisper-large-v3-turbo",
+        "meta-llama/llama-prompt-guard-2-86m",
         "allam-2-7b",
-        "meta-llama/llama-prompt-guard-2-22m"
+        "stealth/tinsel-alpha"
       ]
     }
   ],
