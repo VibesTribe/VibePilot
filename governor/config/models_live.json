@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-06T14:52:30.869456+00:00",
+  "updated": "2026-12-07T01:00:24.509467+00:00",
   "total": 90,
   "models": [
     {
@@ -85,8 +85,8 @@
       ]
     },
     {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
       "context_length": 1000000,
       "capabilities": [
         "text"
@@ -101,8 +101,8 @@
       ]
     },
     {
-      "id": "nvidia/nemotron-3.5-super-vl:free",
-      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
       "context_length": 1000000,
       "capabilities": [
         "text"
@@ -133,8 +133,8 @@
       ]
     },
     {
-      "id": "scaledown/toolcall:free",
-      "name": "ScaleDown: Toolcall (free)",
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
       "context_length": 1000000,
       "capabilities": [
         "text"
@@ -836,8 +836,8 @@
       ]
     },
     {
-      "id": "nvidia/nemotron-3.5-bolt-e4b",
-      "name": "nvidia/nemotron-3.5-bolt-e4b",
+      "id": "fastino/gliner2-pii",
+      "name": "fastino/gliner2-pii",
       "context_length": 128000,
       "capabilities": [
         "text"
@@ -852,8 +852,8 @@
       ]
     },
     {
-      "id": "fastino/gliner2-pii",
-      "name": "fastino/gliner2-pii",
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "name": "nvidia/nemotron-3.5-bolt-e4b",
       "context_length": 128000,
       "capabilities": [
         "text"
@@ -1007,9 +1007,9 @@
       "capabilities": [
         "reasoning",
         "code",
-        "instruction",
+        "vision",
         "text",
-        "vision"
+        "instruction"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1089,8 +1089,8 @@
       "capabilities": [
         "vision",
         "text",
-        "instruction",
-        "reasoning"
+        "reasoning",
+        "instruction"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1130,9 +1130,9 @@
       "capabilities": [
         "reasoning",
         "code",
-        "instruction",
+        "vision",
         "text",
-        "vision"
+        "instruction"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1307,9 +1307,9 @@
       "capabilities": [
         "reasoning",
         "code",
-        "instruction",
+        "vision",
         "text",
-        "vision"
+        "instruction"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1349,8 +1349,8 @@
       "capabilities": [
         "vision",
         "text",
-        "instruction",
-        "reasoning"
+        "reasoning",
+        "instruction"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1583,9 +1583,9 @@
       "name": "Gemini 3.5 Transcribe",
       "context_length": 98304,
       "capabilities": [
+        "vision",
         "stt",
         "text",
-        "vision",
         "instruction"
       ],
       "rate_limits": {

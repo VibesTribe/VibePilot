@@ -67,8 +67,8 @@
       "status": "active"
     },
     {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
       "provider": "openrouter",
       "context_limit": 1000000,
       "capabilities": [
@@ -80,8 +80,8 @@
       "status": "active"
     },
     {
-      "id": "nvidia/nemotron-3.5-super-vl:free",
-      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
       "provider": "openrouter",
       "context_limit": 1000000,
       "capabilities": [
@@ -106,8 +106,8 @@
       "status": "active"
     },
     {
-      "id": "scaledown/toolcall:free",
-      "name": "ScaleDown: Toolcall (free)",
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
       "provider": "openrouter",
       "context_limit": 1000000,
       "capabilities": [
@@ -683,8 +683,8 @@
       "status": "active"
     },
     {
-      "id": "nvidia/nemotron-3.5-bolt-e4b",
-      "name": "nvidia/nemotron-3.5-bolt-e4b",
+      "id": "fastino/gliner2-pii",
+      "name": "fastino/gliner2-pii",
       "provider": "nvidia",
       "context_limit": 128000,
       "capabilities": [
@@ -696,8 +696,8 @@
       "status": "active"
     },
     {
-      "id": "fastino/gliner2-pii",
-      "name": "fastino/gliner2-pii",
+      "id": "nvidia/nemotron-3.5-bolt-e4b",
+      "name": "nvidia/nemotron-3.5-bolt-e4b",
       "provider": "nvidia",
       "context_limit": 128000,
       "capabilities": [
@@ -853,9 +853,9 @@
       "capabilities": [
         "reasoning",
         "code",
-        "instruction",
+        "vision",
         "text",
-        "vision"
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -943,8 +943,8 @@
       "capabilities": [
         "vision",
         "text",
-        "instruction",
-        "reasoning"
+        "reasoning",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -988,9 +988,9 @@
       "capabilities": [
         "reasoning",
         "code",
-        "instruction",
+        "vision",
         "text",
-        "vision"
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1183,9 +1183,9 @@
       "capabilities": [
         "reasoning",
         "code",
-        "instruction",
+        "vision",
         "text",
-        "vision"
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1229,8 +1229,8 @@
       "capabilities": [
         "vision",
         "text",
-        "instruction",
-        "reasoning"
+        "reasoning",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1487,9 +1487,9 @@
       "provider": "gemini",
       "context_limit": 98304,
       "capabilities": [
+        "vision",
         "stt",
         "text",
-        "vision",
         "instruction"
       ],
       "access_via": [
