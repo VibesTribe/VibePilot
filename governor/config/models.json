@@ -27,6 +27,19 @@
       "status": "active"
     },
     {
+      "id": "stealth/tinsel-alpha",
+      "name": "Tinsel Alpha",
+      "provider": "openrouter",
+      "context_limit": 1048576,
+      "capabilities": [
+        "text"
+      ],
+      "access_via": [
+        "openrouter-api"
+      ],
+      "status": "active"
+    },
+    {
       "id": "google/lyria-3-pro-preview",
       "name": "Google: Lyria 3 Pro Preview",
       "provider": "openrouter",
@@ -41,21 +54,8 @@
       "status": "active"
     },
     {
-      "id": "stealth/tinsel-alpha",
-      "name": "Tinsel Alpha",
-      "provider": "openrouter",
-      "context_limit": 1048576,
-      "capabilities": [
-        "text"
-      ],
-      "access_via": [
-        "openrouter-api"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "scaledown/toolcall:free",
-      "name": "ScaleDown: Toolcall (free)",
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
       "provider": "openrouter",
       "context_limit": 1000000,
       "capabilities": [
@@ -67,8 +67,8 @@
       "status": "active"
     },
     {
-      "id": "nvidia/nemotron-3.5-super-vl:free",
-      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "id": "scaledown/toolcall:free",
+      "name": "ScaleDown: Toolcall (free)",
       "provider": "openrouter",
       "context_limit": 1000000,
       "capabilities": [
@@ -93,8 +93,8 @@
       "status": "active"
     },
     {
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "name": "NVIDIA: Nemotron 3.5 Lightning (free)",
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
       "provider": "openrouter",
       "context_limit": 1000000,
       "capabilities": [
@@ -146,19 +146,6 @@
       "status": "active"
     },
     {
-      "id": "~recursive/flint-latest:free",
-      "name": "Recursive: Flint Latest (free)",
-      "provider": "openrouter",
-      "context_limit": 262144,
-      "capabilities": [
-        "text"
-      ],
-      "access_via": [
-        "openrouter-api"
-      ],
-      "status": "active"
-    },
-    {
       "id": "google/gemma-4-26b-a4b-it:free",
       "name": "Google: Gemma 4 26B A4B  (free)",
       "provider": "openrouter",
@@ -166,6 +153,19 @@
       "capabilities": [
         "text",
         "vision"
+      ],
+      "access_via": [
+        "openrouter-api"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "~recursive/flint-latest:free",
+      "name": "Recursive: Flint Latest (free)",
+      "provider": "openrouter",
+      "context_limit": 262144,
+      "capabilities": [
+        "text"
       ],
       "access_via": [
         "openrouter-api"
@@ -730,8 +730,8 @@
       "capabilities": [
         "text",
         "reasoning",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -752,8 +752,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -795,8 +795,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -817,8 +817,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -838,11 +838,11 @@
       "provider": "gemini",
       "context_limit": 1048576,
       "capabilities": [
-        "instruction",
-        "vision",
-        "reasoning",
         "code",
-        "text"
+        "vision",
+        "text",
+        "reasoning",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -863,30 +863,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
-      ],
-      "access_via": [
-        "gemini-api-general",
-        "gemini-api-courier",
-        "gemini-api-researcher",
-        "gemini-api-visual",
-        "gemini-api-general",
-        "gemini-api-courier",
-        "gemini-api-researcher",
-        "gemini-api-visual"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "gemini-3.5-flash",
-      "name": "Gemini 3.5 Flash",
-      "provider": "gemini",
-      "context_limit": 1048576,
-      "capabilities": [
-        "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -907,8 +885,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -928,11 +906,11 @@
       "provider": "gemini",
       "context_limit": 1048576,
       "capabilities": [
-        "instruction",
-        "vision",
-        "reasoning",
         "code",
-        "text"
+        "vision",
+        "text",
+        "reasoning",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -953,8 +931,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -976,8 +954,8 @@
       "capabilities": [
         "text",
         "reasoning",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -998,8 +976,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1062,8 +1040,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1083,8 +1061,8 @@
       "provider": "gemini",
       "context_limit": 1048576,
       "capabilities": [
-        "reasoning",
         "text",
+        "reasoning",
         "vision"
       ],
       "access_via": [
@@ -1106,8 +1084,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1128,8 +1106,30 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
+      ],
+      "access_via": [
+        "gemini-api-general",
+        "gemini-api-courier",
+        "gemini-api-researcher",
+        "gemini-api-visual",
+        "gemini-api-general",
+        "gemini-api-courier",
+        "gemini-api-researcher",
+        "gemini-api-visual"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "name": "Gemini 3.5 Flash",
+      "provider": "gemini",
+      "context_limit": 1048576,
+      "capabilities": [
+        "text",
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1150,8 +1150,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1171,11 +1171,11 @@
       "provider": "gemini",
       "context_limit": 1048576,
       "capabilities": [
-        "instruction",
-        "vision",
-        "reasoning",
         "code",
-        "text"
+        "vision",
+        "text",
+        "reasoning",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1196,8 +1196,8 @@
       "context_limit": 1048576,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1338,14 +1338,36 @@
       "status": "active"
     },
     {
+      "id": "nano-banana-pro-preview",
+      "name": "Nano Banana Pro",
+      "provider": "gemini",
+      "context_limit": 131072,
+      "capabilities": [
+        "text",
+        "reasoning",
+        "vision"
+      ],
+      "access_via": [
+        "gemini-api-general",
+        "gemini-api-courier",
+        "gemini-api-researcher",
+        "gemini-api-visual",
+        "gemini-api-general",
+        "gemini-api-courier",
+        "gemini-api-researcher",
+        "gemini-api-visual"
+      ],
+      "status": "active"
+    },
+    {
       "id": "gemini-omni-1.1-flash",
       "name": "Gemini Omni 1.1 Flash",
       "provider": "gemini",
       "context_limit": 131072,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1366,8 +1388,8 @@
       "context_limit": 131072,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1387,52 +1409,8 @@
       "provider": "gemini",
       "context_limit": 131072,
       "capabilities": [
-        "instruction",
-        "vision"
-      ],
-      "access_via": [
-        "gemini-api-general",
-        "gemini-api-courier",
-        "gemini-api-researcher",
-        "gemini-api-visual",
-        "gemini-api-general",
-        "gemini-api-courier",
-        "gemini-api-researcher",
-        "gemini-api-visual"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "gemini-omni-flash-preview",
-      "name": "Gemini Omni Flash Preview",
-      "provider": "gemini",
-      "context_limit": 131072,
-      "capabilities": [
-        "text",
-        "instruction",
-        "vision"
-      ],
-      "access_via": [
-        "gemini-api-general",
-        "gemini-api-courier",
-        "gemini-api-researcher",
-        "gemini-api-visual",
-        "gemini-api-general",
-        "gemini-api-courier",
-        "gemini-api-researcher",
-        "gemini-api-visual"
-      ],
-      "status": "active"
-    },
-    {
-      "id": "nano-banana-pro-preview",
-      "name": "Nano Banana Pro",
-      "provider": "gemini",
-      "context_limit": 131072,
-      "capabilities": [
-        "reasoning",
-        "text",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1453,8 +1431,30 @@
       "context_limit": 131072,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
+      ],
+      "access_via": [
+        "gemini-api-general",
+        "gemini-api-courier",
+        "gemini-api-researcher",
+        "gemini-api-visual",
+        "gemini-api-general",
+        "gemini-api-courier",
+        "gemini-api-researcher",
+        "gemini-api-visual"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "gemini-omni-flash-preview",
+      "name": "Gemini Omni Flash Preview",
+      "provider": "gemini",
+      "context_limit": 131072,
+      "capabilities": [
+        "text",
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1474,10 +1474,10 @@
       "provider": "gemini",
       "context_limit": 98304,
       "capabilities": [
-        "text",
+        "stt",
         "vision",
         "instruction",
-        "stt"
+        "text"
       ],
       "access_via": [
         "gemini-api-general",
@@ -1498,8 +1498,8 @@
       "context_limit": 65536,
       "capabilities": [
         "text",
-        "instruction",
-        "vision"
+        "vision",
+        "instruction"
       ],
       "access_via": [
         "gemini-api-general",
