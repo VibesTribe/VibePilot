@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-09T15:12:30.717003+00:00",
+  "timestamp": "2026-12-10T11:30:17.948491+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -11,8 +11,8 @@
     },
     "openrouter": {
       "status": "ok",
-      "models": 439,
-      "free": 15
+      "models": 438,
+      "free": 14
     }
   },
   "health_checks": {
@@ -65,10 +65,10 @@
         "gemini-3.1-flash-tts-preview",
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
-        "allam-2-7b",
-        "meta-llama/llama-prompt-guard-2-22m",
         "meta-llama/llama-prompt-guard-2-86m",
+        "allam-2-7b",
         "whisper-large-v3-turbo",
+        "meta-llama/llama-prompt-guard-2-22m",
         "whisper-large-v3"
       ]
     }
