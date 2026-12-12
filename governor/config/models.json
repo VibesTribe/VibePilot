@@ -19,7 +19,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "lyria-3-pro-preview",
@@ -41,7 +42,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-2.5-pro",
@@ -63,7 +70,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.5-flash-lite",
@@ -85,7 +98,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-pro-latest",
@@ -109,7 +128,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-2.5-flash-lite",
@@ -131,7 +156,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.5-flash",
@@ -153,7 +184,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-4-neon",
@@ -175,7 +212,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.7-flash",
@@ -197,7 +235,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.8-flash",
@@ -219,7 +263,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-transcribe-1",
@@ -238,7 +288,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.1-pro-preview-customtools",
@@ -261,7 +312,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-4-hydrogen",
@@ -283,7 +340,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-flash-latest",
@@ -307,7 +365,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-4-carbon",
@@ -329,7 +393,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "lyria-3-clip-preview",
@@ -350,7 +415,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "antigravity-preview-09-2026",
@@ -371,7 +437,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "lyria-3.5",
@@ -392,7 +459,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.6-flash",
@@ -414,7 +482,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "antigravity-preview-latest",
@@ -435,7 +509,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "deep-research-max-preview-04-2026",
@@ -456,7 +531,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-4-argon",
@@ -478,7 +554,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-flash-lite-latest",
@@ -502,7 +579,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3-flash-preview",
@@ -524,7 +607,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.1-pro-preview",
@@ -547,7 +636,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.1-flash-lite",
@@ -569,7 +664,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemma-4-26b-a4b-it",
@@ -590,7 +691,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 262144
     },
     {
       "id": "gemma-4-31b-it",
@@ -611,7 +713,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 262144
     },
     {
       "id": "gemini-omni-flash-preview",
@@ -633,7 +736,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 131072
     },
     {
       "id": "gemini-2.5-computer-use-preview-10-2025",
@@ -655,7 +764,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 131072
     },
     {
       "id": "gemini-nano-banana-3",
@@ -673,7 +783,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 131072
     },
     {
       "id": "nano-banana-pro-preview",
@@ -695,7 +806,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 131072
     },
     {
       "id": "gemini-omni-1.1-flash",
@@ -717,7 +834,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 131072
     },
     {
       "id": "gemini-robotics-er-2-preview",
@@ -738,7 +861,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 131072
     },
     {
       "id": "gemini-omni-1.2-flash",
@@ -760,7 +884,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 131072
     },
     {
       "id": "gemini-3.5-transcribe",
@@ -783,7 +913,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 98304
     },
     {
       "id": "gemini-nano-banana-2.1",
@@ -805,7 +936,9 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 65536
     }
-  ]
+  ],
+  "last_health_check": "2026-12-12T11:30:40.689562+00:00"
 }

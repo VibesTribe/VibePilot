@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-11T11:30:40.647200+00:00",
+  "timestamp": "2026-12-12T11:30:40.689562+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -11,7 +11,7 @@
     },
     "openrouter": {
       "status": "ok",
-      "models": 437,
+      "models": 434,
       "free": 14
     }
   },
@@ -25,32 +25,12 @@
       "alive": null,
       "status": "skip",
       "provider": "gemini"
-    },
-    "gemini-flash-latest": {
-      "alive": null,
-      "status": "skip",
-      "provider": "gemini"
-    },
-    "openrouter/free": {
-      "alive": true,
-      "status": "ok",
-      "provider": "openrouter"
-    },
-    "openai/gpt-oss-120b": {
-      "alive": true,
-      "status": "ok",
-      "provider": "groq"
-    },
-    "google/gemma-4-26b-a4b-it:free": {
-      "alive": true,
-      "status": "rate_limited_but_alive",
-      "provider": "openrouter"
     }
   },
   "changes": [
     {
       "action": "new_free_models",
-      "count": 18,
+      "count": 34,
       "models": [
         "gemini-2.5-flash-preview-tts",
         "gemini-2.5-pro-preview-tts",
@@ -66,10 +46,12 @@
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
         "whisper-large-v3-turbo",
-        "meta-llama/llama-prompt-guard-2-22m",
+        "allam-2-7b",
         "whisper-large-v3",
+        "openai/gpt-oss-20b",
         "meta-llama/llama-prompt-guard-2-86m",
-        "allam-2-7b"
+        "openai/gpt-oss-safeguard-20b",
+        "canopylabs/orpheus-arabic-saudi"
       ]
     }
   ],
