@@ -374,6 +374,16 @@ func main() {
 		log.Println("[Admin] Vault API disabled (set GOVERNOR_ADMIN_TOKEN to enable)")
 	}
 
+	// API token: when set, every /api/* route requires it. Deployed empty first so
+	// the dashboard can be switched to the authenticated proxy before enforcement.
+	if apiToken := os.Getenv("GOVERNOR_API_TOKEN"); apiToken != "" {
+		webhookServer.SetAPIToken(apiToken)
+		log.Println("[Auth] API token enforced on /api/*")
+	} else {
+		log.Println("[Auth] WARNING: GOVERNOR_API_TOKEN not set; /api/* is unauthenticated")
+	}
+	webhookServer.SetGitHubSecret(os.Getenv("GITHUB_WEBHOOK_SECRET"))
+
 	// Courier result handler: writes to task_runs and notifies waiting goroutine
 	if courierRunner != nil {
 		webhookServer.SetCourierResultFn(func(taskID string, rawJSON json.RawMessage) error {
@@ -808,24 +818,24 @@ func setupEventHandlers(ctx context.Context, router *runtime.EventRouter, factor
 				log.Printf("[CourierResult-pgnotify] Parse error for task %s: %v", event.ID, err)
 				return
 			}
-		run := runs[0]
-		// Ignore non-terminal statuses — the initial INSERT (status="running")
-		// triggers this same handler via pg_notify, which would prematurely
-		// deliver an empty result to the waiting goroutine before the
-		// GitHub Actions workflow even starts.
-		if run.Status != "success" && run.Status != "failed" {
-			return
-		}
-		output := ""
-		if len(run.Result) > 0 {
-			var r struct {
-				Output string `json:"output"`
+			run := runs[0]
+			// Ignore non-terminal statuses — the initial INSERT (status="running")
+			// triggers this same handler via pg_notify, which would prematurely
+			// deliver an empty result to the waiting goroutine before the
+			// GitHub Actions workflow even starts.
+			if run.Status != "success" && run.Status != "failed" {
+				return
 			}
-			if json.Unmarshal(run.Result, &r) == nil {
-				output = r.Output
+			output := ""
+			if len(run.Result) > 0 {
+				var r struct {
+					Output string `json:"output"`
+				}
+				if json.Unmarshal(run.Result, &r) == nil {
+					output = r.Output
+				}
 			}
-		}
-		courierRunner.NotifyResult(event.ID, &connectors.TaskRunResult{
+			courierRunner.NotifyResult(event.ID, &connectors.TaskRunResult{
 				Status:    run.Status,
 				Output:    output,
 				Error:     run.Error,

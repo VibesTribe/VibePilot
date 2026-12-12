@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/hmac"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -34,26 +35,28 @@ type VaultManager interface {
 }
 
 type Server struct {
-	port      int
-	path      string
-	secret    string
-	version   string
-	startTime time.Time
-	router    *runtime.EventRouter
-	github    *GitHubWebhookHandler
-	server    *http.Server
-	handlers  map[string]EventHandler
-	db        DBQuerier
-	wsPath    string
-	wsUpgrader any
-	sseBroker  *SSEBroker
+	port            int
+	path            string
+	secret          string
+	version         string
+	startTime       time.Time
+	router          *runtime.EventRouter
+	github          *GitHubWebhookHandler
+	server          *http.Server
+	handlers        map[string]EventHandler
+	db              DBQuerier
+	wsPath          string
+	wsUpgrader      any
+	sseBroker       *SSEBroker
 	courierResultFn CourierResultFunc
-	vault      VaultManager
-	adminToken string
-	configDir     string // governor config directory (e.g. governor/config)
-	creditTracker CreditTracker
-	visualQA      VisualQARunner
-	designPreview DesignPreviewer
+	vault           VaultManager
+	adminToken      string
+	apiToken        string
+	githubSecret    string
+	configDir       string // governor config directory (e.g. governor/config)
+	creditTracker   CreditTracker
+	visualQA        VisualQARunner
+	designPreview   DesignPreviewer
 }
 
 type DBQuerier interface {
@@ -133,6 +136,18 @@ func (s *Server) SetAdminToken(token string) {
 	s.adminToken = token
 }
 
+// SetAPIToken sets the bearer token required on every /api/* route. When empty
+// the gate is inactive (staged rollout); production sets GOVERNOR_API_TOKEN.
+func (s *Server) SetAPIToken(token string) {
+	s.apiToken = token
+}
+
+// SetGitHubSecret enables HMAC verification of X-Hub-Signature-256 on GitHub
+// webhook deliveries. Empty leaves GitHub deliveries unverified.
+func (s *Server) SetGitHubSecret(secret string) {
+	s.githubSecret = secret
+}
+
 func (s *Server) SetConfigDir(dir string) {
 	s.configDir = dir
 }
@@ -172,6 +187,43 @@ func (s *Server) corsMiddleware(next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+// apiAuthMiddleware requires a bearer token on every route except /status and
+// the webhook path (which authenticates with its own secret/signature). When no
+// token is configured the gate is inactive, so a staged rollout cannot lock the
+// dashboard out before it starts sending the token.
+func (s *Server) apiAuthMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodOptions || r.URL.Path == "/status" || r.URL.Path == s.path {
+			next.ServeHTTP(w, r)
+			return
+		}
+		if s.apiToken == "" {
+			next.ServeHTTP(w, r)
+			return
+		}
+		token := strings.TrimSpace(strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
+		if subtle.ConstantTimeCompare([]byte(token), []byte(s.apiToken)) != 1 {
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+func verifyHMACSHA256(body []byte, header, secret string) bool {
+	const prefix = "sha256="
+	if !strings.HasPrefix(header, prefix) {
+		return false
+	}
+	want, err := hex.DecodeString(strings.TrimPrefix(header, prefix))
+	if err != nil {
+		return false
+	}
+	mac := hmac.New(sha256.New, []byte(secret))
+	mac.Write(body)
+	return hmac.Equal(want, mac.Sum(nil))
 }
 
 func (s *Server) Start(ctx context.Context) error {
@@ -241,7 +293,7 @@ func (s *Server) Start(ctx context.Context) error {
 
 	s.server = &http.Server{
 		Addr:    fmt.Sprintf("127.0.0.1:%d", s.port),
-		Handler: s.corsMiddleware(mux),
+		Handler: s.corsMiddleware(s.apiAuthMiddleware(mux)),
 	}
 
 	log.Printf("[Webhooks] Server starting on port %d at %s", s.port, s.path)
@@ -288,6 +340,11 @@ func (s *Server) handleWebhook(w http.ResponseWriter, r *http.Request) {
 
 	githubEventType := r.Header.Get("X-GitHub-Event")
 	if githubEventType != "" {
+		if s.githubSecret != "" && !verifyHMACSHA256(body, r.Header.Get("X-Hub-Signature-256"), s.githubSecret) {
+			log.Printf("[Webhooks] Invalid GitHub signature")
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
+		}
 		s.handleGitHubWebhook(w, r, body, githubEventType)
 		return
 	}
@@ -309,7 +366,9 @@ func (s *Server) handleWebhook(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 		} else {
-			log.Printf("[Webhooks] WARNING: No auth header - accepting for debugging")
+			log.Printf("[Webhooks] Unauthorized: no Authorization header or signature")
+			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			return
 		}
 	}
 
@@ -514,19 +573,24 @@ func (s *Server) handleBookmark(w http.ResponseWriter, r *http.Request) {
 //
 // POST /api/research/suggestion
 // Body: {"title":"...", "type":"new_model", "complexity":"simple",
-//        "summary":"...", "details":{...}, "findings_path":"...",
-//        "status":"ready", "source":"daily_research"}
+//
+//	"summary":"...", "details":{...}, "findings_path":"...",
+//	"status":"ready", "source":"daily_research"}
 //
 // Required fields: title, type
 // Optional fields: complexity (default "simple"), summary, details (default {}),
-//                  findings_path, status (default "ready"), source (default "daily_research")
+//
+//	findings_path, status (default "ready"), source (default "daily_research")
 //
 // Valid types: new_model, new_platform, pricing_change, config_tweak,
-//              architecture, new_data_store, security, workflow_change,
-//              api_credit_exhausted, ui_ux_change, tool_update, analyst_proposal
+//
+//	architecture, new_data_store, security, workflow_change,
+//	api_credit_exhausted, ui_ux_change, tool_update, analyst_proposal
+//
 // Valid complexity: simple, complex, human
 // Valid status: pending, ready, in_review, council_review, approved, rejected,
-//               implemented, pending_human, watching, prd_created
+//
+//	implemented, pending_human, watching, prd_created
 func (s *Server) handleResearchSuggestion(w http.ResponseWriter, r *http.Request) {
 	if r.Method == http.MethodOptions {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
@@ -677,9 +741,9 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 	if projectFilter != "" {
 		// Resolve project slug to UUID
 		projData, projErr := s.db.Query(ctx, "projects", map[string]any{
-			"select":   "id,slug",
-			"slug":     fmt.Sprintf("eq.%s", projectFilter),
-			"limit":    1,
+			"select": "id,slug",
+			"slug":   fmt.Sprintf("eq.%s", projectFilter),
+			"limit":  1,
 		})
 		if projErr == nil {
 			var projRows []map[string]any
@@ -802,7 +866,7 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// ETag: hash only the actual data (no volatile timestamp)
-	
+
 	// Sanitize models.tokens_used for non-VibePilot projects
 	// The agentTokens frontend calculation sums this globally — zero it for
 	// other projects to prevent leaking VibePilot's aggregate token count.
@@ -817,7 +881,7 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	
+
 	responseBytes, err := json.Marshal(response)
 	if err != nil {
 		log.Printf("[Dashboard] Error marshaling response: %v", err)
@@ -842,8 +906,6 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 	w.Write(responseBytes)
 }
 
-
-
 func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		w.WriteHeader(http.StatusMethodNotAllowed)
@@ -865,7 +927,6 @@ func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
 func (s *Server) GetPort() int {
 	return s.port
 }
-
 
 // GetSSEBroker returns the SSE broker so other packages (pgnotify) can broadcast.
 func (s *Server) GetSSEBroker() *SSEBroker {
@@ -1344,21 +1405,22 @@ func (s *Server) handleProjects(w http.ResponseWriter, r *http.Request) {
 // handleProjectCreate creates a new project.
 // POST /api/projects
 // Body: {"slug":"sealed", "display_name":"Sealed", "description":"Music contracts",
-//        "theme":{"primary_color":"#34d399"}, "github_owner":"VibesTribe", ...}
+//
+//	"theme":{"primary_color":"#34d399"}, "github_owner":"VibesTribe", ...}
 func (s *Server) handleProjectCreate(w http.ResponseWriter, r *http.Request) {
 	var req struct {
-		Slug             string                 `json:"slug"`
-		DisplayName      string                 `json:"display_name"`
-		Description      string                 `json:"description"`
-		GithubOwner      string                 `json:"github_owner"`
-		GithubRepo       string                 `json:"github_repo"`
-		RepoPath         string                 `json:"repo_path"`
-		DeployTarget     string                 `json:"deploy_target"`
-		DeployURL        string                 `json:"deploy_url"`
-		TechStack        string                 `json:"tech_stack"`
-		Theme            map[string]interface{} `json:"theme"`
-		ConnectedServices []interface{}         `json:"connected_services"`
-		ModelKeys        []interface{}          `json:"model_keys"`
+		Slug              string                 `json:"slug"`
+		DisplayName       string                 `json:"display_name"`
+		Description       string                 `json:"description"`
+		GithubOwner       string                 `json:"github_owner"`
+		GithubRepo        string                 `json:"github_repo"`
+		RepoPath          string                 `json:"repo_path"`
+		DeployTarget      string                 `json:"deploy_target"`
+		DeployURL         string                 `json:"deploy_url"`
+		TechStack         string                 `json:"tech_stack"`
+		Theme             map[string]interface{} `json:"theme"`
+		ConnectedServices []interface{}          `json:"connected_services"`
+		ModelKeys         []interface{}          `json:"model_keys"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "Bad request: "+err.Error(), http.StatusBadRequest)
@@ -1389,20 +1451,20 @@ func (s *Server) handleProjectCreate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	insertData := map[string]any{
-		"slug":               req.Slug,
-		"display_name":       req.DisplayName,
-		"description":        req.Description,
-		"status":             "active",
-		"github_owner":       req.GithubOwner,
-		"github_repo":        req.GithubRepo,
-		"repo_path":          req.RepoPath,
-		"deploy_target":      req.DeployTarget,
-		"deploy_url":         req.DeployURL,
-		"tech_stack":         req.TechStack,
-		"default_branch":     "main",
-		"branch_prefix_task": "task/",
+		"slug":                 req.Slug,
+		"display_name":         req.DisplayName,
+		"description":          req.Description,
+		"status":               "active",
+		"github_owner":         req.GithubOwner,
+		"github_repo":          req.GithubRepo,
+		"repo_path":            req.RepoPath,
+		"deploy_target":        req.DeployTarget,
+		"deploy_url":           req.DeployURL,
+		"tech_stack":           req.TechStack,
+		"default_branch":       "main",
+		"branch_prefix_task":   "task/",
 		"branch_prefix_module": "module/",
-		"protected_branches": []string{"main"},
+		"protected_branches":   []string{"main"},
 	}
 	if req.Theme != nil {
 		insertData["theme"] = req.Theme
@@ -1495,9 +1557,9 @@ func (s *Server) runPIFScaffold(slug, displayName, description, deployTarget, de
 
 	// Parse JSON output to extract success status
 	var result struct {
-		Success bool              `json:"success"`
-		Errors  []string          `json:"errors"`
-		Steps   map[string]any    `json:"steps"`
+		Success bool           `json:"success"`
+		Errors  []string       `json:"errors"`
+		Steps   map[string]any `json:"steps"`
 	}
 	if json.Unmarshal(output, &result) == nil {
 		if result.Success {
@@ -1737,26 +1799,26 @@ func (s *Server) handleReviewQueue(w http.ResponseWriter, r *http.Request) {
 				log.Printf("[review-queue] credit alert RPC error: %v", rpcErr)
 			} else {
 				var rawAlerts []map[string]any
-			if json.Unmarshal(alertData, &rawAlerts) == nil {
-				for _, a := range rawAlerts {
-					modelID, _ := a["model_id"].(string)
-					alertType, _ := a["alert_type"].(string)
-					message, _ := a["message"].(string)
-					if message == "" {
-						message = alertType + " alert for " + modelID
+				if json.Unmarshal(alertData, &rawAlerts) == nil {
+					for _, a := range rawAlerts {
+						modelID, _ := a["model_id"].(string)
+						alertType, _ := a["alert_type"].(string)
+						message, _ := a["message"].(string)
+						if message == "" {
+							message = alertType + " alert for " + modelID
+						}
+						alerts = append(alerts, compatAlert{
+							ID:        modelID + "-" + alertType,
+							Category:  "credit_alert",
+							Title:     modelID + " " + alertType,
+							Summary:   message,
+							Status:    "alert",
+							ReviewURL: "/admin#credits",
+						})
 					}
-					alerts = append(alerts, compatAlert{
-						ID:        modelID + "-" + alertType,
-						Category:  "credit_alert",
-						Title:     modelID + " " + alertType,
-						Summary:   message,
-						Status:    "alert",
-						ReviewURL: "/admin#credits",
-					})
 				}
 			}
-		}
-	} // closes if projectSlug == "" || projectSlug == "vibepilot"
+		} // closes if projectSlug == "" || projectSlug == "vibepilot"
 	} // closes if includeCreditAlerts
 
 	// Build response: merge review_items + ephemeral credit alerts
@@ -1979,27 +2041,30 @@ func (s *Server) handleAdminModels(w http.ResponseWriter, r *http.Request) {
 // handleAdminModel handles add/update/bench/unbench operations on models.
 //
 // POST /api/admin/model  — Add or update a model
-//   Body: {
-//     "action": "add",
-//     "model_id": "deepseek/deepseek-chat",
-//     "name": "DeepSeek V4",
-//     "provider": "deepseek",
-//     "tier": "paid",           // "free" or "paid"
-//     "role": "backup",         // "primary", "backup", "fallback"
-//     "context_limit": 128000,
-//     "capabilities": ["code", "reasoning"],
-//     "api_key_name": "DEEPSEEK_API_KEY",
-//     "api_key_value": "sk-...",
-//     "credit_info": "$10 credit",
-//     "access_via": ["deepseek-api"]
-//   }
+//
+//	Body: {
+//	  "action": "add",
+//	  "model_id": "deepseek/deepseek-chat",
+//	  "name": "DeepSeek V4",
+//	  "provider": "deepseek",
+//	  "tier": "paid",           // "free" or "paid"
+//	  "role": "backup",         // "primary", "backup", "fallback"
+//	  "context_limit": 128000,
+//	  "capabilities": ["code", "reasoning"],
+//	  "api_key_name": "DEEPSEEK_API_KEY",
+//	  "api_key_value": "sk-...",
+//	  "credit_info": "$10 credit",
+//	  "access_via": ["deepseek-api"]
+//	}
 //
 // POST /api/admin/model  — Bench or unbench
-//   Body: {"action": "bench", "model_id": "...", "reason": "..."}
-//   Body: {"action": "unbench", "model_id": "..."}
+//
+//	Body: {"action": "bench", "model_id": "...", "reason": "..."}
+//	Body: {"action": "unbench", "model_id": "..."}
 //
 // POST /api/admin/model  — Health probe
-//   Body: {"action": "probe", "model_id": "..."}
+//
+//	Body: {"action": "probe", "model_id": "..."}
 func (s *Server) handleAdminModel(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS")
@@ -2022,20 +2087,20 @@ func (s *Server) handleAdminModel(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var req struct {
-		Action       string   `json:"action"`        // add, update, bench, unbench, probe
+		Action       string   `json:"action"` // add, update, bench, unbench, probe
 		ModelID      string   `json:"model_id"`
 		Name         string   `json:"name"`
 		Provider     string   `json:"provider"`
-		Tier         string   `json:"tier"`          // free or paid
-		Role         string   `json:"role"`          // primary, backup, fallback
+		Tier         string   `json:"tier"` // free or paid
+		Role         string   `json:"role"` // primary, backup, fallback
 		ContextLimit int      `json:"context_limit"`
 		Capabilities []string `json:"capabilities"`
 		APIKeyName   string   `json:"api_key_name"`
 		APIKeyValue  string   `json:"api_key_value"`
 		CreditInfo   string   `json:"credit_info"`
-		Reason       string   `json:"reason"`         // for bench
+		Reason       string   `json:"reason"` // for bench
 		AccessVia    []string `json:"access_via"`
-		CreditAmount float64  `json:"credit_amount"`  // for set_credit
+		CreditAmount float64  `json:"credit_amount"` // for set_credit
 	}
 
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
@@ -2196,11 +2261,11 @@ func (s *Server) handleModelAddUpdate(ctx context.Context, w http.ResponseWriter
 	// 4. Sync to database via RPC
 	if s.db != nil {
 		s.db.RPC(ctx, "upsert_model", map[string]interface{}{
-			"p_id":         modelID,
-			"p_name":       req.Name,
-			"p_provider":   req.Provider,
-			"p_status":     "active",
-			"p_tier":       tier,
+			"p_id":          modelID,
+			"p_name":        req.Name,
+			"p_provider":    req.Provider,
+			"p_status":      "active",
+			"p_tier":        tier,
 			"p_credit_info": req.CreditInfo,
 		})
 	}
@@ -2592,8 +2657,8 @@ func (s *Server) handleDesignReviewAction(w http.ResponseWriter, r *http.Request
 
 	// Update design_reviews status
 	_, err := s.db.RPC(r.Context(), "update_design_review", map[string]interface{}{
-		"p_id":            req.ID,
-		"p_status":        status,
+		"p_id":             req.ID,
+		"p_status":         status,
 		"p_human_feedback": req.Feedback,
 	})
 	if err != nil {
@@ -2606,7 +2671,7 @@ func (s *Server) handleDesignReviewAction(w http.ResponseWriter, r *http.Request
 	if status == "approved" || status == "skipped" {
 		// Get the task_id from the design review
 		drData, err := s.db.Query(r.Context(), "design_reviews", map[string]any{
-			"id": "eq." + req.ID,
+			"id":     "eq." + req.ID,
 			"select": "task_id",
 		})
 		if err == nil && drData != nil {
@@ -2708,15 +2773,15 @@ func (s *Server) handleAdminSystem(w http.ResponseWriter, r *http.Request) {
 				if total > 0 {
 					pct = used * 100 / total
 				}
-			swapStatus := "ok"
-			if pct > 50 {
-				swapStatus = "warn"
-			}
-			results = append(results, sysEntry{
-				Label:  "Swap",
-				Value:  fmt.Sprintf("%d%% used (%dMB / %dMB)", pct, used, total),
-				Status: swapStatus,
-			})
+				swapStatus := "ok"
+				if pct > 50 {
+					swapStatus = "warn"
+				}
+				results = append(results, sysEntry{
+					Label:  "Swap",
+					Value:  fmt.Sprintf("%d%% used (%dMB / %dMB)", pct, used, total),
+					Status: swapStatus,
+				})
 			}
 		}
 	}
@@ -3174,15 +3239,15 @@ func (s *Server) handleResearchReportByID(w http.ResponseWriter, r *http.Request
 				// Wrap in a report-like structure so the frontend can render it
 				sug := sugs[0]
 				report := map[string]any{
-					"id":               sug["id"],
-					"source":           sug["title"],
-					"title":            sug["title"],
-					"summary":          sug["summary"],
-					"details":          sug["details"],
-					"findings_path":    sug["findings_path"],
-					"type":             sug["type"],
-					"complexity":       sug["complexity"],
-					"status":           sug["status"],
+					"id":                sug["id"],
+					"source":            sug["title"],
+					"title":             sug["title"],
+					"summary":           sug["summary"],
+					"details":           sug["details"],
+					"findings_path":     sug["findings_path"],
+					"type":              sug["type"],
+					"complexity":        sug["complexity"],
+					"status":            sug["status"],
 					"is_raw_suggestion": true,
 				}
 				if b, err := json.Marshal(report); err == nil {
@@ -3215,17 +3280,17 @@ func (s *Server) handleResearchReportByID(w http.ResponseWriter, r *http.Request
 					}
 				}
 				report := map[string]any{
-					"id":               ri["id"],
-					"source":           ri["title"],
-					"title":            ri["title"],
-					"summary":          ri["summary"],
-					"details":          payload,
-					"findings_path":    "",
-					"type":             ri["type"],
-					"complexity":       "medium",
-					"status":           ri["status"],
+					"id":                ri["id"],
+					"source":            ri["title"],
+					"title":             ri["title"],
+					"summary":           ri["summary"],
+					"details":           payload,
+					"findings_path":     "",
+					"type":              ri["type"],
+					"complexity":        "medium",
+					"status":            ri["status"],
 					"is_raw_suggestion": true,
-					"is_orphan":        true,
+					"is_orphan":         true,
 				}
 				if payload != nil {
 					if fp, ok := payload["findings_path"].(string); ok {
@@ -3297,18 +3362,18 @@ func (s *Server) handleReportItemDecision(w http.ResponseWriter, r *http.Request
 	if json.Unmarshal(result, &item) == nil {
 		if reportID, ok := item["report_id"].(string); ok && reportID != "" {
 			undecided, _ := s.db.RPC(r.Context(), "report_undecided_count", map[string]any{
-					"p_report_id": reportID,
-				})
-				count := 0
-				if undecided != nil {
-					// RPC returns [{"report_undecided_count": N}] (array wrapper from rowsToJSON)
-					var rows []map[string]any
-					if json.Unmarshal(undecided, &rows) == nil && len(rows) > 0 {
-						if v, ok := rows[0]["report_undecided_count"].(float64); ok {
-							count = int(v)
-						}
+				"p_report_id": reportID,
+			})
+			count := 0
+			if undecided != nil {
+				// RPC returns [{"report_undecided_count": N}] (array wrapper from rowsToJSON)
+				var rows []map[string]any
+				if json.Unmarshal(undecided, &rows) == nil && len(rows) > 0 {
+					if v, ok := rows[0]["report_undecided_count"].(float64); ok {
+						count = int(v)
 					}
 				}
+			}
 			if count == 0 {
 				// All items decided. Mark report, resolve parent review_item, trigger PRD generation.
 				log.Printf("[report-items] Report %s fully decided, resolving parent review_item and triggering PRD generation", reportID)
@@ -3349,12 +3414,12 @@ func (s *Server) handleReportItemDecision(w http.ResponseWriter, r *http.Request
 				log.Printf("[report-items] Report %s: %d approved items for PRD", reportID, len(approvedItems))
 				// Create review item for PRD generation
 				s.db.Insert(r.Context(), "review_items", map[string]any{
-					"type":     "research",
+					"type":      "research",
 					"source_id": reportID,
-					"title":    "Generate PRD from approved research items",
-					"summary":  fmt.Sprintf("All items decided. %d approved items ready for PRD.", len(approvedItems)),
-					"status":   "pending",
-					"priority": "high",
+					"title":     "Generate PRD from approved research items",
+					"summary":   fmt.Sprintf("All items decided. %d approved items ready for PRD.", len(approvedItems)),
+					"status":    "pending",
+					"priority":  "high",
 					"payload": map[string]any{
 						"report_id":      reportID,
 						"report_type":    "daily_scan",
@@ -3729,9 +3794,9 @@ func (s *Server) handleProjectIntake(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 	result["actions"] = append(result["actions"].([]map[string]any), map[string]any{
-		"action":    "kanban_seeded",
+		"action":     "kanban_seeded",
 		"todo_count": len(createdTodos),
-		"todos":     createdTodos,
+		"todos":      createdTodos,
 	})
 
 	// 4. Update project's .hermes.md with PRD context
