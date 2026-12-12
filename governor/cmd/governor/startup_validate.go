@@ -240,40 +240,40 @@ func validateRPCs(ctx context.Context, database interface {
 	// If it returns 404/PGRST202, the function doesn't exist.
 	// Any other error (FK violation, no rows, etc.) means it EXISTS and is working.
 	rpcTestParams := map[string]map[string]interface{}{
-		"update_plan_status":       {"p_plan_id": "00000000-0000-0000-0000-000000000000", "p_status": "test"},
-		"claim_task":               {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_worker_id": "test", "p_model_id": "test", "p_routing_flag": "test"},
-		"transition_task":          {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_new_status": "test"},
-		"create_task_run":          {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_status": "test", "p_model_id": "test", "p_courier": "test"},
-		"record_model_success":     {"p_model_id": "test"},
-		"record_model_failure":     {"p_model_id": "test"},
-		"set_processing":           {"p_table": "tasks", "p_id": "00000000-0000-0000-0000-000000000000"},
-		"clear_processing":         {"p_table": "tasks", "p_id": "00000000-0000-0000-0000-000000000000"},
-		"record_performance_metric": {"p_metric_type": "test", "p_metric_name": "test"},
-		"record_failure":           {"p_task_id": "00000000-0000-0000-0000-000000000000"},
-		"calculate_run_costs":      {"p_run_id": "00000000-0000-0000-0000-000000000000"},
-		"claim_for_review":         {"p_task_id": "00000000-0000-0000-0000-000000000000"},
-		"get_planner_rules":        {"p_applies_to": "test"},
-		"save_checkpoint":          {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_step": "test"},
-		"load_checkpoint":          {"p_task_id": "00000000-0000-0000-0000-000000000000"},
-		"delete_checkpoint":        {"p_task_id": "00000000-0000-0000-0000-000000000000"},
-		"find_stale_processing":    {"p_table": "tasks"},
-		"recover_stale_processing": {"p_table": "tasks", "p_id": "00000000-0000-0000-0000-000000000000"},
-		"update_task_branch":       {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_branch_name": "test"},
-		"unlock_dependent_tasks":   {"p_completed_task_id": "00000000-0000-0000-0000-000000000000"},
-		"get_next_task_number_for_slice": {"p_slice_id": "00000000-0000-0000-0000-000000000000"},
-		"log_orchestrator_event":   {"p_event_type": "test"},
-		"store_council_reviews":    {"p_plan_id": "00000000-0000-0000-0000-000000000000", "p_mode": "test"},
-		"set_council_consensus":    {"p_plan_id": "00000000-0000-0000-0000-000000000000", "p_consensus": "test"},
-		"record_planner_revision":  {"p_plan_id": "00000000-0000-0000-0000-000000000000"},
-		"record_revision_feedback": {"p_plan_id": "00000000-0000-0000-0000-000000000000"},
-		"create_maintenance_command": {"p_command_type": "test"},
-		"check_platform_availability": {"p_platform_id": "test"},
-		"get_model_score_for_task": {"p_model_id": "test"},
-		"get_problem_solution":     {"p_failure_type": "test"},
-		"recover_orphaned_session": {"p_session_id": "test"},
-		"get_latest_state":         {"p_entity_type": "test", "p_entity_id": "test"},
-		"record_state_transition":  {"p_entity_type": "test", "p_entity_id": "test"},
-		"log_security_audit":       {"p_operation": "test"},
+		"update_plan_status":                {"p_plan_id": "00000000-0000-0000-0000-000000000000", "p_status": "test"},
+		"claim_task":                        {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_worker_id": "test", "p_model_id": "test", "p_routing_flag": "test"},
+		"transition_task":                   {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_new_status": "test"},
+		"create_task_run":                   {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_status": "test", "p_model_id": "test", "p_courier": "test"},
+		"record_model_success":              {"p_model_id": "test"},
+		"record_model_failure":              {"p_model_id": "test"},
+		"set_processing":                    {"p_table": "tasks", "p_id": "00000000-0000-0000-0000-000000000000"},
+		"clear_processing":                  {"p_table": "tasks", "p_id": "00000000-0000-0000-0000-000000000000"},
+		"record_performance_metric":         {"p_metric_type": "test", "p_metric_name": "test"},
+		"record_failure":                    {"p_task_id": "00000000-0000-0000-0000-000000000000"},
+		"calculate_run_costs":               {"p_run_id": "00000000-0000-0000-0000-000000000000"},
+		"claim_for_review":                  {"p_task_id": "00000000-0000-0000-0000-000000000000"},
+		"get_planner_rules":                 {"p_applies_to": "test"},
+		"save_checkpoint":                   {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_step": "test"},
+		"load_checkpoint":                   {"p_task_id": "00000000-0000-0000-0000-000000000000"},
+		"delete_checkpoint":                 {"p_task_id": "00000000-0000-0000-0000-000000000000"},
+		"find_stale_processing":             {"p_table": "tasks"},
+		"recover_stale_processing":          {"p_table": "tasks", "p_id": "00000000-0000-0000-0000-000000000000"},
+		"update_task_branch":                {"p_task_id": "00000000-0000-0000-0000-000000000000", "p_branch_name": "test"},
+		"unlock_dependent_tasks":            {"p_completed_task_id": "00000000-0000-0000-0000-000000000000"},
+		"get_next_task_number_for_slice":    {"p_slice_id": "00000000-0000-0000-0000-000000000000"},
+		"log_orchestrator_event":            {"p_event_type": "test"},
+		"store_council_reviews":             {"p_plan_id": "00000000-0000-0000-0000-000000000000", "p_mode": "test"},
+		"set_council_consensus":             {"p_plan_id": "00000000-0000-0000-0000-000000000000", "p_consensus": "test"},
+		"record_planner_revision":           {"p_plan_id": "00000000-0000-0000-0000-000000000000"},
+		"record_revision_feedback":          {"p_plan_id": "00000000-0000-0000-0000-000000000000"},
+		"create_maintenance_command":        {"p_command_type": "test"},
+		"check_platform_availability":       {"p_platform_id": "test"},
+		"get_model_score_for_task":          {"p_model_id": "test"},
+		"get_problem_solution":              {"p_failure_type": "test"},
+		"recover_orphaned_session":          {"p_session_id": "test"},
+		"get_latest_state":                  {"p_entity_type": "test", "p_entity_id": "test"},
+		"record_state_transition":           {"p_entity_type": "test", "p_entity_id": "test"},
+		"log_security_audit":                {"p_operation": "test"},
 		"update_research_suggestion_status": {"p_id": "00000000-0000-0000-0000-000000000000", "p_status": "test"},
 	}
 
@@ -443,6 +443,24 @@ func validateCascadeModelIDs(configDir string) int {
 		modelIDs[m.ID] = true
 	}
 
+	// The router resolves cascade entries through connectors' models_available,
+	// so connector-backed models are valid even when absent from models.json.
+	type connectorDest struct {
+		ModelsAvailable []string `json:"models_available"`
+	}
+	type connectorConfig struct {
+		Destinations []connectorDest `json:"destinations"`
+	}
+	if connCfg, err := loadJSONFile[connectorConfig](filepath.Join(configDir, "connectors.json")); err == nil {
+		for _, d := range connCfg.Destinations {
+			for _, m := range d.ModelsAvailable {
+				modelIDs[m] = true
+			}
+		}
+	} else {
+		log.Printf("[Startup] WARN: cannot parse connectors.json for cascade validation: %v", err)
+	}
+
 	// Load routing config
 	type strategyStub struct {
 		Priority []string `json:"priority"`
@@ -465,7 +483,7 @@ func validateCascadeModelIDs(configDir string) int {
 				continue
 			}
 			if !modelIDs[modelID] {
-				log.Printf("[Startup] ERROR: routing strategy '%s' references model '%s' which does not exist in models.json -- remove it from routing.json", name, modelID)
+				log.Printf("[Startup] ERROR: routing strategy '%s' references model '%s' which does not exist in models.json or any connector -- remove it from routing.json", name, modelID)
 				errors++
 			}
 		}
@@ -474,7 +492,7 @@ func validateCascadeModelIDs(configDir string) int {
 	if errors == 0 {
 		// Log how many cascade entries were validated
 		if fc, ok := routingCfg.Strategies["free_cascade"]; ok {
-			log.Printf("[Startup] OK: free_cascade has %d entries, all valid in models.json", len(fc.Priority))
+			log.Printf("[Startup] OK: free_cascade has %d entries, all valid in models.json/connectors", len(fc.Priority))
 		}
 	}
 
