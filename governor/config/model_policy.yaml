@@ -9,7 +9,6 @@ task_types:
     required_capabilities: [code]
     min_context_length: 8192
     excluded_patterns:
-      - "nemotron"           # User policy: nemotron doesn't do code right
       - "llama-3.2-3b"      # Too small for pipeline
       - "dolphin-mistral"    # Too small for pipeline
       - "lfm-2.5-1.2b"      # 1.2B too small
@@ -22,7 +21,6 @@ task_types:
     required_capabilities: [code]
     min_context_length: 8192
     excluded_patterns:
-      - "nemotron"
       - "llama-3.2-3b"
       - "dolphin-mistral"
       - "lfm-2.5-1.2b"
@@ -34,7 +32,6 @@ task_types:
     required_capabilities: [code]
     min_context_length: 16384
     excluded_patterns:
-      - "nemotron"
       - "llama-3.2-3b"
       - "dolphin-mistral"
       - "lfm-2.5-1.2b"
@@ -47,7 +44,6 @@ task_types:
     required_capabilities: [code]
     min_context_length: 8192
     excluded_patterns:
-      - "nemotron"
       - "llama-3.2-3b"
       - "dolphin-mistral"
       - "lfm-2.5-1.2b"
@@ -59,7 +55,6 @@ task_types:
     required_capabilities: []  # Any model can be used
     min_context_length: 4096
     excluded_patterns:
-      - "nemotron"
     excluded_providers: []
 
   research:
