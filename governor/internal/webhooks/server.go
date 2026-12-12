@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/exec"
@@ -199,7 +200,7 @@ func (s *Server) apiAuthMiddleware(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r)
 			return
 		}
-		if s.apiToken == "" {
+		if s.apiToken == "" || isDirectLocal(r) {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -210,6 +211,23 @@ func (s *Server) apiAuthMiddleware(next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+// isDirectLocal reports a real loopback call with no forwarding headers. The
+// tunnel reaches the governor from 127.0.0.1 too, but Cloudflare always adds
+// X-Forwarded-For / CF-Connecting-IP, so proxied requests are not "local".
+func isDirectLocal(r *http.Request) bool {
+	if r.Header.Get("X-Forwarded-For") != "" ||
+		r.Header.Get("X-Real-IP") != "" ||
+		r.Header.Get("CF-Connecting-IP") != "" {
+		return false
+	}
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
 
 func verifyHMACSHA256(body []byte, header, secret string) bool {
