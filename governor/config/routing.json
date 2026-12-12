@@ -73,7 +73,10 @@
         "google/gemma-4-26b-a4b-it:free",
         "scaledown/toolcall:free",
         "meta/muse-ember-1.1:free",
-        "recursive/flint-v1.1:free"
+        "recursive/flint-v1.1:free",
+        "nvidia/nemotron-3.5-bolt-e4b",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-3-ultra-550b-a55b"
       ]
     },
     "internal_only": {

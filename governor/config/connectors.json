@@ -253,17 +253,17 @@
       "id": "nvidia-api",
       "name": "NVIDIA NIM API",
       "type": "api",
-      "status": "disabled",
+      "status": "active",
       "provider": "nvidia",
       "endpoint": "https://integrate.api.nvidia.com/v1",
       "api_key_ref": "NVIDIA_API_KEY",
       "models_available": [
-        "nvidia/llama-3.1-nemotron-ultra-253b-v1",
-        "meta/llama-3.3-70b-instruct",
-        "moonshotai/kimi-k2-instruct"
+        "nvidia/nemotron-3.5-bolt-e4b",
+        "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "nvidia/nemotron-3-ultra-550b-a55b"
       ],
       "provides_tools": [],
-      "notes": "Free tier with rate limits. Nemotron Ultra for complex tasks.",
+      "notes": "Free NIM tier with rate limits. Nemotron fallback when other provider credits are exhausted. Excluded from code tasks by model_policy.",
       "min_interval_seconds": 6
     },
     {
