@@ -55,7 +55,7 @@ Migration: `governor/supabase/migrations/050_schema_drift_fixes_20261212.sql`
 | `UNIQUE (connector_id)` on `connector_usage` | `upsert_connector_usage` uses `ON CONFLICT (connector_id)`. |
 | `UNIQUE (platform_id)` on `platform_usage` | `upsert_platform_usage` uses `ON CONFLICT (platform_id)`. |
 | `code_graph_snapshots` table + project index | The dashboard queries it every refresh; it did not exist. |
-| `sealed` row in `projects` | Restores the Sealed tile on a fresh database. |
+| `sealed` and `vibepilot` rows in `projects` | Restore the Sealed tile and the VibePilot platform dashboard tile on a fresh database. The overview special-cases slug `vibepilot`; without that row there is no way to open the platform dashboard. |
 
 Verify:
 

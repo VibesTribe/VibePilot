@@ -40,3 +40,15 @@ SELECT 'sealed', 'sealed', 'Sealed', 'Music contract sealing', 'active',
        'https://sealed.icu', 'go+react', '{"primary_color":"#34d399"}'::jsonb,
        '[]'::jsonb, '[]'::jsonb
 WHERE NOT EXISTS (SELECT 1 FROM projects WHERE slug = 'sealed');
+
+-- Restore the VibePilot platform tile (the main dashboard) on a fresh database.
+-- The overview special-cases slug = 'vibepilot'; without this row there is no way
+-- to open the platform dashboard from the project hexes.
+INSERT INTO projects (slug, name, display_name, description, status,
+                      github_owner, github_repo, repo_path, deploy_target,
+                      deploy_url, tech_stack, theme, connected_services, model_keys)
+SELECT 'vibepilot', 'vibepilot', 'VibePilot', 'AI orchestration platform', 'active',
+       'VibesTribe', 'VibePilot', '/home/vibes/vibepilot', 'none',
+       'https://vibeflow-dashboard.vercel.app', 'go+react', '{"primary_color":"#67e8f9"}'::jsonb,
+       '[]'::jsonb, '[]'::jsonb
+WHERE NOT EXISTS (SELECT 1 FROM projects WHERE slug = 'vibepilot');
