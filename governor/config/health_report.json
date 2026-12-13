@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T11:30:40.689562+00:00",
+  "timestamp": "2026-12-13T11:30:40.622779+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -25,12 +25,77 @@
       "alive": null,
       "status": "skip",
       "provider": "gemini"
+    },
+    "openai/gpt-oss-120b": {
+      "alive": true,
+      "status": "ok",
+      "provider": "groq"
+    },
+    "openai/gpt-oss-20b": {
+      "alive": true,
+      "status": "ok",
+      "provider": "groq"
+    },
+    "qwen/qwen3.8-27b": {
+      "alive": true,
+      "status": "ok",
+      "provider": "groq"
+    },
+    "openrouter/free": {
+      "alive": true,
+      "status": "ok",
+      "provider": "openrouter"
+    },
+    "google/gemma-4-31b-it:free": {
+      "alive": true,
+      "status": "ok",
+      "provider": "openrouter"
+    },
+    "google/gemma-4-26b-a4b-it:free": {
+      "alive": true,
+      "status": "ok",
+      "provider": "openrouter"
+    },
+    "scaledown/toolcall:free": {
+      "alive": false,
+      "status": "HTTP 400: {\"error\":{\"message\":\"The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice\",\"code\":400,\"metadata\":{\"provider_name\":\"ScaleDown\"}},\"user_id\":\"user_3CdMRRHo4N09mdB",
+      "provider": "openrouter"
+    },
+    "meta/muse-ember-1.1:free": {
+      "alive": true,
+      "status": "ok",
+      "provider": "openrouter"
+    },
+    "recursive/flint-v1.1:free": {
+      "alive": true,
+      "status": "ok",
+      "provider": "openrouter"
+    },
+    "nvidia/nemotron-3.5-bolt-e4b": {
+      "alive": false,
+      "status": "HTTP 400: {\"error\":{\"message\":\"nvidia/nemotron-3.5-bolt-e4b is not a valid model ID\",\"code\":400},\"user_id\":\"user_3CdMRRHo4N09mdBX77OuOG9Ihkq\"}",
+      "provider": "nvidia"
+    },
+    "nvidia/nemotron-3.5-lightning-30b-a3b": {
+      "alive": false,
+      "status": "HTTP 400: {\"error\":{\"message\":\"nvidia/nemotron-3.5-lightning-30b-a3b is not a valid model ID\",\"code\":400},\"user_id\":\"user_3CdMRRHo4N09mdBX77OuOG9Ihkq\"}",
+      "provider": "nvidia"
+    },
+    "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+      "alive": false,
+      "status": "HTTP 400: {\"error\":{\"message\":\"nvidia/nemotron-3.5-super-vl-120b-a12b is not a valid model ID\",\"code\":400},\"user_id\":\"user_3CdMRRHo4N09mdBX77OuOG9Ihkq\"}",
+      "provider": "nvidia"
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "alive": true,
+      "status": "ok",
+      "provider": "nvidia"
     }
   },
   "changes": [
     {
       "action": "new_free_models",
-      "count": 34,
+      "count": 18,
       "models": [
         "gemini-2.5-flash-preview-tts",
         "gemini-2.5-pro-preview-tts",
@@ -45,13 +110,11 @@
         "gemini-3.1-flash-tts-preview",
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
-        "whisper-large-v3-turbo",
+        "meta-llama/llama-prompt-guard-2-22m",
         "allam-2-7b",
-        "whisper-large-v3",
-        "openai/gpt-oss-20b",
+        "whisper-large-v3-turbo",
         "meta-llama/llama-prompt-guard-2-86m",
-        "openai/gpt-oss-safeguard-20b",
-        "canopylabs/orpheus-arabic-saudi"
+        "whisper-large-v3"
       ]
     }
   ],
