@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T11:30:40.622779+00:00",
+  "timestamp": "2026-12-14T11:30:40.647869+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -11,8 +11,8 @@
     },
     "openrouter": {
       "status": "ok",
-      "models": 434,
-      "free": 14
+      "models": 436,
+      "free": 16
     }
   },
   "health_checks": {
@@ -48,12 +48,12 @@
     },
     "google/gemma-4-31b-it:free": {
       "alive": true,
-      "status": "ok",
+      "status": "rate_limited_but_alive",
       "provider": "openrouter"
     },
     "google/gemma-4-26b-a4b-it:free": {
       "alive": true,
-      "status": "ok",
+      "status": "rate_limited_but_alive",
       "provider": "openrouter"
     },
     "scaledown/toolcall:free": {
@@ -95,7 +95,7 @@
   "changes": [
     {
       "action": "new_free_models",
-      "count": 18,
+      "count": 20,
       "models": [
         "gemini-2.5-flash-preview-tts",
         "gemini-2.5-pro-preview-tts",
@@ -112,9 +112,11 @@
         "gemini-3.8-flash-lite-tts",
         "meta-llama/llama-prompt-guard-2-22m",
         "allam-2-7b",
+        "whisper-large-v3",
         "whisper-large-v3-turbo",
         "meta-llama/llama-prompt-guard-2-86m",
-        "whisper-large-v3"
+        "~z-ai/glm-latest:free",
+        "z-ai/glm-5.3:free"
       ]
     }
   ],
