@@ -24,7 +24,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "~z-ai/glm-latest:free",
@@ -40,7 +45,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "google/lyria-3-pro-preview",
@@ -54,7 +64,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "z-ai/glm-5.3:free",
@@ -70,7 +85,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "google/lyria-4",
@@ -83,7 +103,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "nvidia/nemotron-3.5-lightning:free",
@@ -122,7 +147,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1000000
     },
     {
       "id": "nvidia/nemotron-3.5-super-vl:free",
@@ -149,7 +179,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 262144
     },
     {
       "id": "recursive/flint-v1.1:free",
@@ -162,7 +197,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 262144
     },
     {
       "id": "liquid/lfm-3-1.7b:free",
@@ -175,7 +215,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 262144
     },
     {
       "id": "google/gemma-4-31b-it:free",
@@ -189,7 +234,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 262144
     },
     {
       "id": "~recursive/flint-latest:free",
@@ -202,7 +252,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 262144
     },
     {
       "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -228,7 +283,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 200000
     },
     {
       "id": "scaledown/toolcall-fast:free",
@@ -241,7 +301,12 @@
       "access_via": [
         "openrouter-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 100000
     },
     {
       "id": "openai/gpt-oss-20b",
@@ -258,7 +323,13 @@
         "nvidia-api",
         "groq-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200,
+        "tokens_per_day": 100000
+      },
+      "context_length": 131072
     },
     {
       "id": "openai/gpt-oss-safeguard-20b",
@@ -274,7 +345,13 @@
       "access_via": [
         "groq-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200,
+        "tokens_per_day": 100000
+      },
+      "context_length": 131072
     },
     {
       "id": "openai/gpt-oss-120b",
@@ -291,7 +368,13 @@
         "nvidia-api",
         "groq-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200,
+        "tokens_per_day": 100000
+      },
+      "context_length": 131072
     },
     {
       "id": "qwen/qwen3.8-27b",
@@ -306,7 +389,13 @@
       "access_via": [
         "groq-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200,
+        "tokens_per_day": 100000
+      },
+      "context_length": 1024000
     },
     {
       "id": "groq/allam-2-7b",
@@ -332,7 +421,12 @@
       "access_via": [
         "groq-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 30,
+        "requests_per_day": 14400,
+        "tokens_per_day": 100000
+      }
     },
     {
       "id": "canopylabs/orpheus-arabic-saudi",
@@ -345,7 +439,12 @@
       "access_via": [
         "groq-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 30,
+        "requests_per_day": 14400,
+        "tokens_per_day": 100000
+      }
     },
     {
       "id": "google/gemma-3-12b-it",
@@ -359,7 +458,12 @@
       "access_via": [
         "nvidia-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 131072
     },
     {
       "id": "google/gemma-3-4b-it",
@@ -373,7 +477,12 @@
       "access_via": [
         "nvidia-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 131072
     },
     {
       "id": "nvidia/nvclip",
@@ -519,7 +628,12 @@
       "access_via": [
         "nvidia-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "thinkingmachines/inkling-2-small",
@@ -533,7 +647,12 @@
       "access_via": [
         "nvidia-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "z-ai/glm-5.3-flash",
@@ -549,7 +668,12 @@
       "access_via": [
         "nvidia-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "minimaxai/minimax-m3.1-flash",
@@ -576,7 +700,12 @@
       "access_via": [
         "nvidia-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "nvidia/ising-calibration-1.5-31b",
@@ -643,7 +772,12 @@
       "access_via": [
         "nvidia-api"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 20,
+        "requests_per_day": 200
+      },
+      "context_length": 1048576
     },
     {
       "id": "bigcode/starcoder2-15b",
@@ -798,7 +932,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "lyria-3-clip-preview",
@@ -819,7 +954,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-2.5-flash-lite",
@@ -841,7 +977,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-4-carbon",
@@ -859,7 +1001,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.1-pro-preview-customtools",
@@ -882,7 +1025,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "lyria-4",
@@ -899,7 +1048,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-3-flash-preview",
@@ -921,7 +1071,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-transcribe-1",
@@ -940,7 +1096,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "antigravity-preview-09-2026",
@@ -957,7 +1114,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-flash-latest",
@@ -981,7 +1139,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "antigravity-preview-05-2026",
@@ -998,7 +1162,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "antigravity-preview-latest",
@@ -1015,7 +1180,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "lyria-3.5",
@@ -1032,7 +1198,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.1-flash-lite",
@@ -1050,7 +1217,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.5-flash-lite",
@@ -1068,7 +1241,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-pro-latest",
@@ -1092,7 +1271,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-2.5-pro",
@@ -1114,7 +1299,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.1-pro-preview",
@@ -1137,7 +1328,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "lyria-3-pro-preview",
@@ -1159,7 +1356,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-flash-lite-latest",
@@ -1183,7 +1386,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.7-flash",
@@ -1201,7 +1410,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.8-flash",
@@ -1219,7 +1434,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.5-flash",
@@ -1237,7 +1458,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-3.6-flash",
@@ -1255,7 +1482,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 1048576
     },
     {
       "id": "gemini-4-neon",
@@ -1273,7 +1506,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemini-4-argon",
@@ -1291,7 +1525,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 1048576
     },
     {
       "id": "gemma-4-31b-it",
@@ -1312,7 +1547,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 262144
     },
     {
       "id": "gemma-4-26b-a4b-it",
@@ -1333,7 +1569,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 262144
     },
     {
       "id": "gemini-nano-banana-3",
@@ -1351,7 +1588,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 131072
     },
     {
       "id": "gemini-omni-flash-preview",
@@ -1369,7 +1607,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 131072
     },
     {
       "id": "gemini-robotics-er-2-preview",
@@ -1386,7 +1630,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 131072
     },
     {
       "id": "nano-banana-pro-preview",
@@ -1408,7 +1653,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 5,
+        "requests_per_day": 25,
+        "tokens_per_minute": 250000
+      },
+      "context_length": 131072
     },
     {
       "id": "gemini-omni-1.1-flash",
@@ -1426,7 +1677,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 131072
     },
     {
       "id": "gemini-omni-1.2-flash",
@@ -1444,7 +1701,13 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "rate_limits": {
+        "requests_per_minute": 15,
+        "requests_per_day": 1500,
+        "tokens_per_minute": 1000000
+      },
+      "context_length": 131072
     },
     {
       "id": "gemini-2.5-computer-use-preview-10-2025",
@@ -1466,7 +1729,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 131072
     },
     {
       "id": "gemini-3.5-transcribe",
@@ -1485,7 +1749,8 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 98304
     },
     {
       "id": "gemini-nano-banana-2.1",
@@ -1503,7 +1768,9 @@
         "gemini-api-researcher",
         "gemini-api-visual"
       ],
-      "status": "active"
+      "status": "active",
+      "context_length": 65536
     }
-  ]
+  ],
+  "last_health_check": "2026-12-16T11:30:40.590317+00:00"
 }
