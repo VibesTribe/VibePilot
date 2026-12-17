@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T11:30:40.590317+00:00",
+  "timestamp": "2026-12-17T11:30:40.696430+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -11,7 +11,7 @@
     },
     "openrouter": {
       "status": "ok",
-      "models": 441,
+      "models": 440,
       "free": 17
     }
   },
@@ -48,7 +48,7 @@
     },
     "google/gemma-4-31b-it:free": {
       "alive": true,
-      "status": "ok",
+      "status": "rate_limited_but_alive",
       "provider": "openrouter"
     },
     "google/gemma-4-26b-a4b-it:free": {
@@ -59,11 +59,6 @@
     "scaledown/toolcall:free": {
       "alive": false,
       "status": "HTTP 400: {\"error\":{\"message\":\"The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice\",\"code\":400,\"metadata\":{\"provider_name\":\"ScaleDown\"}},\"user_id\":\"user_3CdMRRHo4N09mdB",
-      "provider": "openrouter"
-    },
-    "meta/muse-ember-1.1:free": {
-      "alive": false,
-      "status": "HTTP 404: {\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: meta/muse-ember-1.1\",\"code\":404},\"user_id\":\"user_3CdMRRHo4N09mdBX77OuOG9Ihkq\"}",
       "provider": "openrouter"
     },
     "recursive/flint-v1.1:free": {
@@ -110,9 +105,9 @@
         "gemini-3.1-flash-tts-preview",
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
-        "whisper-large-v3",
         "allam-2-7b",
         "meta-llama/llama-prompt-guard-2-86m",
+        "whisper-large-v3",
         "whisper-large-v3-turbo",
         "meta-llama/llama-prompt-guard-2-22m"
       ]
