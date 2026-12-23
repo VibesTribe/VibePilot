@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T17:17:24.244505+00:00",
+  "timestamp": "2026-12-23T15:57:34.262088+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -11,8 +11,8 @@
     },
     "openrouter": {
       "status": "ok",
-      "models": 455,
-      "free": 19
+      "models": 456,
+      "free": 18
     }
   },
   "health_checks": {
@@ -53,7 +53,7 @@
     },
     "google/gemma-4-26b-a4b-it:free": {
       "alive": true,
-      "status": "rate_limited_but_alive",
+      "status": "ok",
       "provider": "openrouter"
     },
     "scaledown/toolcall:free": {
@@ -90,7 +90,7 @@
   "changes": [
     {
       "action": "new_free_models",
-      "count": 19,
+      "count": 18,
       "models": [
         "gemini-2.5-flash-preview-tts",
         "gemini-2.5-pro-preview-tts",
@@ -105,12 +105,11 @@
         "gemini-3.1-flash-tts-preview",
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
-        "whisper-large-v3",
-        "allam-2-7b",
-        "meta-llama/llama-prompt-guard-2-86m",
-        "meta-llama/llama-prompt-guard-2-22m",
         "whisper-large-v3-turbo",
-        "particle-ai/particle-1:free"
+        "allam-2-7b",
+        "whisper-large-v3",
+        "meta-llama/llama-prompt-guard-2-86m",
+        "meta-llama/llama-prompt-guard-2-22m"
       ]
     }
   ],
