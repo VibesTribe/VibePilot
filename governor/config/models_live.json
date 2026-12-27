@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-27T01:00:42.615363+00:00",
+  "updated": "2026-12-27T13:00:50.239783+00:00",
   "total": 94,
   "models": [
     {
@@ -52,12 +52,10 @@
       ]
     },
     {
-      "id": "~z-ai/glm-latest:free",
-      "name": "Z.ai: GLM Latest (free)",
+      "id": "google/lyria-3-pro-preview",
+      "name": "Google: Lyria 3 Pro Preview",
       "context_length": 1048576,
       "capabilities": [
-        "code",
-        "instruction",
         "reasoning",
         "text"
       ],
@@ -71,10 +69,12 @@
       ]
     },
     {
-      "id": "google/lyria-3-pro-preview",
-      "name": "Google: Lyria 3 Pro Preview",
+      "id": "~z-ai/glm-latest:free",
+      "name": "Z.ai: GLM Latest (free)",
       "context_length": 1048576,
       "capabilities": [
+        "code",
+        "instruction",
         "reasoning",
         "text"
       ],
@@ -460,11 +460,12 @@
       ]
     },
     {
-      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
-      "name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "context_length": 128000,
       "capabilities": [
-        "text"
+        "text",
+        "vision"
       ],
       "rate_limits": {
         "rpd": 1000,
@@ -476,12 +477,11 @@
       ]
     },
     {
-      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "id": "perplexity-ai/pplx-decider-v1.3",
+      "name": "perplexity-ai/pplx-decider-v1.3",
       "context_length": 128000,
       "capabilities": [
-        "text",
-        "vision"
+        "text"
       ],
       "rate_limits": {
         "rpd": 1000,
@@ -941,8 +941,8 @@
       ]
     },
     {
-      "id": "perplexity-ai/pplx-decider-v1.3",
-      "name": "perplexity-ai/pplx-decider-v1.3",
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "name": "nvidia/nemotron-3.5-lightning-30b-a3b",
       "context_length": 128000,
       "capabilities": [
         "text"
@@ -957,13 +957,13 @@
       ]
     },
     {
-      "id": "gemini-helium",
-      "name": "Gemini Helium",
+      "id": "lyria-3-pro-preview",
+      "name": "Lyria 3 Pro Preview",
       "context_length": 1048576,
       "capabilities": [
         "vision",
-        "instruction",
-        "text"
+        "text",
+        "reasoning"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -972,6 +972,7 @@
       },
       "provider": "gemini",
       "connector_ids": [
+        "google",
         "gemini"
       ]
     },
@@ -1018,11 +1019,11 @@
       "name": "Gemini Pro Latest",
       "context_length": 1048576,
       "capabilities": [
-        "vision",
+        "code",
         "instruction",
         "text",
         "reasoning",
-        "code"
+        "vision"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1040,9 +1041,9 @@
       "name": "Gemini 3.1 Pro Preview",
       "context_length": 1048576,
       "capabilities": [
-        "text",
         "vision",
         "instruction",
+        "text",
         "reasoning"
       ],
       "rate_limits": {
@@ -1099,9 +1100,9 @@
       "name": "Gemini 3.1 Pro Preview Custom Tools",
       "context_length": 1048576,
       "capabilities": [
-        "text",
         "vision",
         "instruction",
+        "text",
         "reasoning"
       ],
       "rate_limits": {
@@ -1193,13 +1194,13 @@
       ]
     },
     {
-      "id": "lyria-3-pro-preview",
-      "name": "Lyria 3 Pro Preview",
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
       "context_length": 1048576,
       "capabilities": [
-        "text",
         "vision",
-        "reasoning"
+        "instruction",
+        "text"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1208,7 +1209,6 @@
       },
       "provider": "gemini",
       "connector_ids": [
-        "google",
         "gemini"
       ]
     },
@@ -1370,11 +1370,11 @@
       "name": "Gemini Flash Latest",
       "context_length": 1048576,
       "capabilities": [
-        "vision",
+        "code",
         "instruction",
         "text",
         "reasoning",
-        "code"
+        "vision"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1392,11 +1392,11 @@
       "name": "Gemini Flash-Lite Latest",
       "context_length": 1048576,
       "capabilities": [
-        "vision",
+        "code",
         "instruction",
         "text",
         "reasoning",
-        "code"
+        "vision"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1466,6 +1466,25 @@
       ]
     },
     {
+      "id": "gemma-4-26b-a4b-it",
+      "name": "Gemma 4 26B A4B IT",
+      "context_length": 262144,
+      "capabilities": [
+        "vision",
+        "text"
+      ],
+      "rate_limits": {
+        "total_rpm": 60,
+        "rpd_per_key": 1500,
+        "rpm_per_key": 15
+      },
+      "provider": "gemini",
+      "connector_ids": [
+        "google",
+        "gemini"
+      ]
+    },
+    {
       "id": "gemma-4-31b-it",
       "name": "Gemma 4 31B IT",
       "context_length": 262144,
@@ -1485,11 +1504,12 @@
       ]
     },
     {
-      "id": "gemma-4-26b-a4b-it",
-      "name": "Gemma 4 26B A4B IT",
-      "context_length": 262144,
+      "id": "gemini-omni-1.1-flash",
+      "name": "Gemini Omni 1.1 Flash",
+      "context_length": 131072,
       "capabilities": [
         "vision",
+        "instruction",
         "text"
       ],
       "rate_limits": {
@@ -1499,7 +1519,6 @@
       },
       "provider": "gemini",
       "connector_ids": [
-        "google",
         "gemini"
       ]
     },
@@ -1523,13 +1542,12 @@
       ]
     },
     {
-      "id": "gemini-nano-banana-3",
-      "name": "Nano Banana 3",
+      "id": "gemini-robotics-er-2-preview",
+      "name": "Gemini Robotics-ER 2 Preview",
       "context_length": 131072,
       "capabilities": [
         "vision",
-        "instruction",
-        "text"
+        "instruction"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1562,12 +1580,13 @@
       ]
     },
     {
-      "id": "gemini-robotics-er-2-preview",
-      "name": "Gemini Robotics-ER 2 Preview",
+      "id": "nano-banana-pro-preview",
+      "name": "Nano Banana Pro",
       "context_length": 131072,
       "capabilities": [
         "vision",
-        "instruction"
+        "text",
+        "reasoning"
       ],
       "rate_limits": {
         "total_rpm": 60,
@@ -1576,12 +1595,13 @@
       },
       "provider": "gemini",
       "connector_ids": [
+        "google",
         "gemini"
       ]
     },
     {
-      "id": "gemini-omni-1.1-flash",
-      "name": "Gemini Omni 1.1 Flash",
+      "id": "gemini-omni-1.2-flash",
+      "name": "Gemini Omni 1.2 Flash",
       "context_length": 131072,
       "capabilities": [
         "vision",
@@ -1599,28 +1619,8 @@
       ]
     },
     {
-      "id": "nano-banana-pro-preview",
-      "name": "Nano Banana Pro",
-      "context_length": 131072,
-      "capabilities": [
-        "text",
-        "vision",
-        "reasoning"
-      ],
-      "rate_limits": {
-        "total_rpm": 60,
-        "rpd_per_key": 1500,
-        "rpm_per_key": 15
-      },
-      "provider": "gemini",
-      "connector_ids": [
-        "google",
-        "gemini"
-      ]
-    },
-    {
-      "id": "gemini-omni-1.2-flash",
-      "name": "Gemini Omni 1.2 Flash",
+      "id": "gemini-nano-banana-3",
+      "name": "Nano Banana 3",
       "context_length": 131072,
       "capabilities": [
         "vision",
