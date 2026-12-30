@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T11:30:43.448714+00:00",
+  "timestamp": "2026-12-30T11:30:43.544935+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -48,7 +48,7 @@
     },
     "google/gemma-4-31b-it:free": {
       "alive": true,
-      "status": "ok",
+      "status": "rate_limited_but_alive",
       "provider": "openrouter"
     },
     "google/gemma-4-26b-a4b-it:free": {
@@ -105,11 +105,11 @@
         "gemini-3.1-flash-tts-preview",
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
-        "meta-llama/llama-prompt-guard-2-86m",
-        "meta-llama/llama-prompt-guard-2-22m",
         "whisper-large-v3-turbo",
+        "meta-llama/llama-prompt-guard-2-22m",
         "allam-2-7b",
-        "whisper-large-v3"
+        "whisper-large-v3",
+        "meta-llama/llama-prompt-guard-2-86m"
       ]
     }
   ],
