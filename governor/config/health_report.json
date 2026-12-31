@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T11:30:43.544935+00:00",
+  "timestamp": "2026-12-31T11:30:43.531870+00:00",
   "providers": {
     "google": {
       "status": "ok",
@@ -43,7 +43,7 @@
     },
     "openrouter/free": {
       "alive": true,
-      "status": "ok",
+      "status": "rate_limited_but_alive",
       "provider": "openrouter"
     },
     "google/gemma-4-31b-it:free": {
@@ -63,7 +63,7 @@
     },
     "recursive/flint-v1.1:free": {
       "alive": true,
-      "status": "ok",
+      "status": "rate_limited_but_alive",
       "provider": "openrouter"
     },
     "nvidia/nemotron-3.5-bolt-e4b": {
@@ -105,11 +105,11 @@
         "gemini-3.1-flash-tts-preview",
         "gemini-3.8-flash-tts",
         "gemini-3.8-flash-lite-tts",
-        "whisper-large-v3-turbo",
-        "meta-llama/llama-prompt-guard-2-22m",
         "allam-2-7b",
-        "whisper-large-v3",
-        "meta-llama/llama-prompt-guard-2-86m"
+        "meta-llama/llama-prompt-guard-2-22m",
+        "whisper-large-v3-turbo",
+        "meta-llama/llama-prompt-guard-2-86m",
+        "whisper-large-v3"
       ]
     }
   ],
